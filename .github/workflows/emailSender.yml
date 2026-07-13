@@ -13,11 +13,14 @@ jobs:
           password: ${{ secrets.EMAIL_PASSWORD }}
           subject: "Cambios subidos a rama ${{ github.ref_name }}"
           to: ${{ secrets.EMAIL_TO }}
+          cc: victoraguila845@gmail.com
           from: Práctica 2 Ever, Andres y Victor
+          content_type: text/html
           body: |
-            Se han subido cambios a la rama "${{ github.ref_name }}".
-
-            Autor del commit: ${{ github.actor }}
-            Commit: ${{ github.sha }}
-            Mensaje: ${{ github.event.head_commit.message }}
-            Ver detalles: ${{ github.event.head_commit.url }}
+            <div style="font-family: Arial, sans-serif; padding: 16px; border: 1px solid #ddd; border-radius: 8px;">
+              <h2 style="color: #2563eb;">Cambios subidos a la rama <code>${{ github.ref_name }}</code></h2>
+              <p><strong>Autor:</strong> ${{ github.actor }}</p>
+              <p><strong>Commit:</strong> ${{ github.sha }}</p>
+              <p><strong>Mensaje:</strong> ${{ github.event.head_commit.message }}</p>
+              <a href="${{ github.event.head_commit.url }}" style="color: #2563eb;">Ver commit completo →</a>
+            </div>
