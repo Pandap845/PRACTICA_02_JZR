@@ -1,4 +1,4 @@
-name: Notificación por correo
+name: Acción notificación de correo
 on: push
 jobs:
   send-email:
@@ -13,7 +13,7 @@ jobs:
           password: ${{ secrets.EMAIL_PASSWORD }}
           subject: "Cambios subidos a rama ${{ github.ref_name }}"
           to: ${{ secrets.EMAIL_TO }}
-          cc: victoraguila845@gmail.com
+          cc: victoraguila845@gmail.com,ever.08z@gmail.com
           from: Práctica 2 Ever, Andres y Victor
           content_type: text/html
           html_body: |
